@@ -1,0 +1,11 @@
+{
+  "file-explorer": true,
+  "global-search": true,
+  "switcher": true,
+  "command-palette": true,
+  "bases": true,
+  "templates": true,
+  "outline": true,
+  "backlink": true,
+  "outgoing-link": true
+}

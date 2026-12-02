@@ -1,0 +1,9 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Inbox")'
+views:
+  - type: table
+    name: 待整理
+    order:
+      - file.name

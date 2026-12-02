@@ -1,0 +1,43 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Projects")'
+    - 'note.kind == "project"'
+properties:
+  note.stage:
+    displayName: 阶段
+  note.priority:
+    displayName: 优先级
+  note.next_action:
+    displayName: 下一步
+  note.waiting_on:
+    displayName: 等待依赖
+views:
+  - type: table
+    name: 当前推进
+    filters:
+      and:
+        - 'note.stage == "进行中"'
+    order:
+      - file.name
+      - note.priority
+      - note.next_action
+    sort:
+      - property: note.priority
+        direction: ASC
+  - type: table
+    name: 等待跟进
+    filters:
+      and:
+        - 'note.stage == "等待"'
+    order:
+      - file.name
+      - note.waiting_on
+  - type: table
+    name: 全部项目
+    order:
+      - file.name
+      - note.stage
+      - note.priority
+      - note.next_action
+      - note.waiting_on
