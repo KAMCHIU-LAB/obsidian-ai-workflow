@@ -7,6 +7,8 @@
 3. 分别从[工作执行](Topics/Work%20execution.md)和[工具与方法](Topics/Tools%20and%20methods.md)打开同一篇笔记。
 4. 在周末插入[周复盘模板](Templates/Weekly%20review.md)，检查收件箱、项目下一步和可沉淀知识。
 
+试跑后，打开[项目试跑记录](Projects/Trial%20record.md)，试着区分已验证结果、未交付项和可复用经验。 [个人结案与团队交接](https://github.com/KAMCHIU-LAB/obsidian-ai-workflow/blob/main/docs/personal-team.md)
+
 ## AI 审阅待落实
 
 跑完在线案例的「五分钟复现」后，这张表会出现带来源链接的审阅清单。在 Obsidian 落实清单，再把 `review_state` 改为「已处理」。

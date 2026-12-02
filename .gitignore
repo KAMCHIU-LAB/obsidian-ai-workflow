@@ -10,3 +10,5 @@ __pycache__/
 *.review-packet.json
 *.review-proposals.json
 demo-vault/Reviews/*.md
+team-demo/.obsidian/
+team-demo/Reviews/

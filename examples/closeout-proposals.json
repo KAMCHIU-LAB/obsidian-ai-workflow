@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "C1",
+      "kind": "recap",
+      "basis": "source",
+      "text": "两条样例的状态判断已经在草稿中得到验证，可交付模板和说明尚未完成。保留项目为进行中。",
+      "evidence": [
+        {
+          "source": "Projects/Trial record.md",
+          "quote": "试跑了两条记录，一条有验收证据进入完成统计，一条缺少证据被保留为待核对。"
+        },
+        {
+          "source": "Projects/Trial record.md",
+          "quote": "试跑只在草稿完成，可交付的空白模板和填写说明还未整理。"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "action",
+      "basis": "suggestion",
+      "text": "把保存空白模板及填写说明作为结案前的下一步。交接验证继续保留，等可以交付的版本。",
+      "evidence": [
+        {
+          "source": "Projects/Weekly report template.md",
+          "quote": "保存一个填写样例和汇总规则。"
+        },
+        {
+          "source": "Projects/Trial record.md",
+          "quote": "可交付的空白模板和填写说明还未整理。"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "lesson",
+      "basis": "suggestion",
+      "text": "把「缺证据先挂起」保留为候选方法，并记录试跑证据。等独立复用后再考虑升为已沉淀。",
+      "evidence": [
+        {
+          "source": "Knowledge/Normalize status before aggregation.md",
+          "quote": "通过试跑和一次独立复用后，再把成熟度改为「已沉淀」。"
+        },
+        {
+          "source": "Projects/Trial record.md",
+          "quote": "尚无其他小组独立复用的记录。"
+        }
+      ]
+    }
+  ]
+}

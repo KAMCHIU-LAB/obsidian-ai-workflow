@@ -66,16 +66,37 @@ class ReviewTest(unittest.TestCase):
         self.review("apply", "--name", "sample", "--accept", "P2", code=1)
         self.assertEqual(notes, (self.vault / name).read_text())
 
-    def test_weekly_and_retrieval_examples(self):
+    def test_weekly_retrieval_and_closeout_examples(self):
         cases = {
             "weekly": (["Projects/Weekly report template.md", SOURCES[1]], "## W2 "),
             "retrieve": ([SOURCES[2]], "## R1 "),
+            "closeout": (
+                ["Projects/Weekly report template.md", "Projects/Trial record.md", SOURCES[2]],
+                "## C3 · lesson",
+            ),
         }
         for mode, (sources, heading) in cases.items():
             with self.subTest(mode=mode):
                 self.packet.write_text(self.run_review("packet", "--mode", mode, *sources).stdout)
                 shutil.copyfile(REPO / "examples" / f"{mode}-proposals.json", self.proposals)
                 self.assertIn(heading, self.review("preview").stdout)
+
+    def test_team_handoff_keeps_canonical_card_and_sources_intact(self):
+        self.vault = self.root / "team"
+        shutil.copytree(REPO / "team-demo", self.vault)
+        name = "Projects/Weekly status.md"
+        summary = "Updates/Approved excerpts.md"
+        notes = {path: (self.vault / path).read_bytes() for path in (name, summary)}
+        self.packet.write_text(self.run_review("packet", "--mode", "handoff", name, summary).stdout)
+        shutil.copyfile(REPO / "examples/handoff-proposals.json", self.proposals)
+        preview = self.review("preview").stdout
+        self.assertIn("## H1 · decision", preview)
+        self.token = preview.split("Review token: ", 1)[1].strip()
+        path = self.review("apply", "--name", "handoff", "--accept", "H1", "--accept", "H2").stdout.strip()
+        saved = (self.vault / path).read_text()
+        self.assertIn("## H2 · question", saved)
+        self.assertNotIn("## H3 ", saved)
+        self.assertEqual(notes, {path: (self.vault / path).read_bytes() for path in (name, summary)})
 
     def test_stale_source_stops_apply(self):
         path = self.vault / SOURCES[0]

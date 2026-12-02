@@ -10,10 +10,12 @@ import re
 import tempfile
 from urllib.parse import quote
 
+from ollama_local import suggest
+
 
 VERSION = 1
-MODES = ("triage", "weekly", "retrieve")
-KINDS = ("route", "action", "link", "duplicate", "question", "recap", "answer")
+MODES = ("triage", "weekly", "retrieve", "closeout", "handoff")
+KINDS = ("route", "action", "link", "duplicate", "question", "recap", "answer", "decision", "lesson")
 BASES = ("source", "suggestion")
 MAX_NOTES = 8
 MAX_NOTE_BYTES = 16_000
@@ -75,7 +77,7 @@ def snapshot(root, name):
     return {"path": name, "sha256": hashlib.sha256(data).hexdigest(), "text": data.decode("utf-8")}
 
 
-def read_json(path):
+def decode_json(text):
     def unique_keys(pairs):
         result = {}
         for key, value in pairs:
@@ -84,11 +86,15 @@ def read_json(path):
             result[key] = value
         return result
 
+    return json.loads(text, object_pairs_hook=unique_keys)
+
+
+def read_json(path):
     with path.open("rb") as stream:
         data = stream.read(MAX_JSON_BYTES + 1)
     if len(data) > MAX_JSON_BYTES:
         raise ValueError(f"JSON file exceeds size limit: {path.name}")
-    return json.loads(data.decode("utf-8"), object_pairs_hook=unique_keys)
+    return decode_json(data.decode("utf-8"))
 
 
 def packet(root, mode, names):
@@ -98,10 +104,9 @@ def packet(root, mode, names):
     return {"version": VERSION, "mode": mode, "sources": [snapshot(root, name) for name in names]}
 
 
-def validate(root, bundle, result):
+def validate_packet(root, bundle):
     fields(bundle, ("version", "mode", "sources"), "Packet")
-    fields(result, ("version", "proposals"), "Proposal document")
-    if any(type(value) is not int or value != VERSION for value in (bundle["version"], result["version"])):
+    if type(bundle["version"]) is not int or bundle["version"] != VERSION:
         raise ValueError(f"Expected schema version {VERSION}")
     if bundle["mode"] not in MODES:
         raise ValueError("Unknown review mode")
@@ -113,7 +118,14 @@ def validate(root, bundle, result):
         if name in sources or source != snapshot(root, name):
             raise ValueError(f"Duplicate, stale or altered source: {name}")
         sources[name] = source["text"]
+    return sources
 
+
+def validate(root, bundle, result):
+    sources = validate_packet(root, bundle)
+    fields(result, ("version", "proposals"), "Proposal document")
+    if type(result["version"]) is not int or result["version"] != VERSION:
+        raise ValueError(f"Expected schema version {VERSION}")
     proposals = {}
     for item in items(result["proposals"], 40, "Proposals"):
         fields(item, ("id", "kind", "basis", "text", "evidence"), "Proposal")
@@ -192,6 +204,10 @@ def main():
     pack = commands.add_parser("packet", help="Read only the explicitly listed notes")
     pack.add_argument("--mode", choices=MODES, required=True)
     pack.add_argument("notes", nargs="+")
+    local = commands.add_parser("suggest-local", help="Draft proposals using an installed Ollama model")
+    local.add_argument("--packet", type=Path, required=True)
+    local.add_argument("--model", required=True)
+    local.add_argument("--question")
     for name in ("preview", "apply"):
         command = commands.add_parser(name)
         command.add_argument("--packet", type=Path, required=True)
@@ -210,6 +226,15 @@ def main():
             print(json.dumps(packet(root, args.mode, args.notes), ensure_ascii=False, indent=2))
             return
         bundle = read_json(args.packet)
+        if args.command == "suggest-local":
+            validate_packet(root, bundle)
+            question = line(args.question, 500, "Review question") if args.question is not None else ""
+            if bundle["mode"] == "retrieve" and not question:
+                raise ValueError("Retrieval requires --question")
+            result = decode_json(suggest(args.model, bundle, question, KINDS, BASES))
+            validate(root, bundle, result)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
         result = read_json(args.proposals)
         proposals = validate(root, bundle, result)
         token = review_token(bundle, result)

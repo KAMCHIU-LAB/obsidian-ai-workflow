@@ -9,6 +9,10 @@
 | `triage` | 收件箱积累到一批时 | 把某条输入分到待办、项目、主题、资料或归档。发现可能重复时核对两份原文 |
 | `retrieve` | 做一件事前想找以前的决策或方法 | 先用 Obsidian 搜索、索引或反链选候选，问 AI 哪段方法适用，并保留完整来源 |
 | `weekly` | 每周从项目台和待落实队列选记录 | 检查下一步和等待条件。以新增进展核对项目状态，找出可复用方法并补回索引 |
+| `closeout` | 准备结束一个个人项目时 | 对照验收证据，找出未完成项及知识复用条件 |
+| `handoff` | 交接团队项目、准备更新共用卡时 | 区分已确认决定、讨论选项、待确认的认领人与期限 |
+
+[个人结案与团队交接](personal-team.md)有独立样例。 [本机模型](offline.md)可用于离线生成建议。
 
 同一个流程可以反复运行。AI 只看到给它的候选，不能据此断言「全库没有」。对于引用正确但推断有误的建议，可以跳过该编号或修改 JSON，再重新预览。
 
@@ -73,6 +77,8 @@ python3 tools/review.py --vault demo-vault preview \
 - retrieve：回答问题，引用能定位的原文。材料不足时给出待核对的问题。
 - weekly：区分已记录的进展、建议的下一步、等待条件和待核对的完成状态。
   上一批的 AI 建议不能作为本周已完成的证据。
+- closeout：分别检查验收结果、未完成项的移交、是否实际复用。
+- handoff：使用批准摘要。区分正式决定、讨论选项和待确认的承诺。
 
 只返回 JSON 对象，不要代码围栏。格式示例：
 {"version":1,"proposals":[
@@ -80,7 +86,7 @@ python3 tools/review.py --vault demo-vault preview \
    "evidence":[{"source":"原包中的路径","quote":"逐字复制的一小段原文"}]}
 ]}
 
-kind 可用 route、action、link、duplicate、question、recap、answer。
+kind 可用 route、action、link、duplicate、question、recap、answer、decision、lesson。
 basis 取 source（原文观察）或 suggestion（建议）。每条都必须引用原文；
 link、duplicate 至少引用两份已选笔记。字段保持单行，引用用至少 8 个字符的原文片段。
 不要补写未知的日期、负责人或承诺，也不要推定任务完成。
