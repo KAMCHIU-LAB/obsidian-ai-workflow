@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "R1",
+      "kind": "answer",
+      "basis": "source",
+      "text": "先统一各组对状态的含义，分开记录事项、状态和证据。缺少证据时，把该条挂起，核对后再计入汇总。",
+      "evidence": [
+        {
+          "source": "Knowledge/Normalize status before aggregation.md",
+          "quote": "把事项、状态和可核对证据分开填写。汇总前确认各输入的状态含义一致。证据缺失时挂起该条状态，等核对后再归入统计。"
+        }
+      ]
+    }
+  ]
+}

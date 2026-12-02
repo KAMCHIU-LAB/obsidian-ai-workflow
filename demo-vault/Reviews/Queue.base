@@ -1,0 +1,15 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Reviews")'
+    - 'note.review_state == "待落实"'
+views:
+  - type: table
+    name: 待落实
+    order:
+      - file.name
+      - note.mode
+      - note.reviewed_on
+    sort:
+      - property: note.reviewed_on
+        direction: DESC

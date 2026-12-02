@@ -4,3 +4,9 @@ demo-vault/.obsidian/*
 !demo-vault/.obsidian/core-plugins.json
 !demo-vault/.obsidian/templates.json
 demo-vault/.trash/
+
+# Local artifacts from review runs
+__pycache__/
+*.review-packet.json
+*.review-proposals.json
+demo-vault/Reviews/*.md

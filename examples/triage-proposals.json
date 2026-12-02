@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "P1",
+      "kind": "action",
+      "basis": "suggestion",
+      "text": "试跑时分别填一条有验收证据的记录和一条缺证据的记录，再检查汇总能否把两条区分开。",
+      "evidence": [
+        {
+          "source": "Inbox/Raw capture.md",
+          "quote": "用两条模拟记录试跑。发现缺字段时，先标出来。"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "link",
+      "basis": "suggestion",
+      "text": "在验证模板交接的项目卡增加“汇总前先统一状态口径”的链接，作为独立试填的检查依据。",
+      "evidence": [
+        {
+          "source": "Projects/Handoff validation.md",
+          "quote": "一位未参与设计的人能按说明填完三字段，并找出一条需要核验的状态。"
+        },
+        {
+          "source": "Knowledge/Normalize status before aggregation.md",
+          "quote": "证据缺失时挂起该条状态，等核对后再归入统计。"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "kind": "question",
+      "basis": "source",
+      "text": "原始随记提到旧表但尚未找到原件。需要先定位旧表，再判断是否重复。",
+      "evidence": [
+        {
+          "source": "Inbox/Raw capture.md",
+          "quote": "以前好像有旧表，未找到原件。"
+        }
+      ]
+    }
+  ]
+}

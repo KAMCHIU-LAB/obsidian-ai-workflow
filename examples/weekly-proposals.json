@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "W1",
+      "kind": "recap",
+      "basis": "source",
+      "text": "周报模板项目已写明下一步。卡片仍列着未勾选的试跑任务，周复盘时核对是否已有试填结果。",
+      "evidence": [
+        {
+          "source": "Projects/Weekly report template.md",
+          "quote": "- [ ] 用两条虚构输入试填，给缺证据的条目加待核对标记。"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "kind": "action",
+      "basis": "suggestion",
+      "text": "保留交接卡的等待状态。收到试跑结果后，再决定是否安排独立试填。",
+      "evidence": [
+        {
+          "source": "Projects/Handoff validation.md",
+          "quote": "waiting_on: 等三字段模板完成首轮试跑"
+        }
+      ]
+    }
+  ]
+}
