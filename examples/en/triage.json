@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "P1",
+      "kind": "action",
+      "basis": "suggestion",
+      "text": "Test whether the handoff template distinguishes a scheduled delivery from one supported by acceptance evidence.",
+      "evidence": [{"source": "Inbox/Handoff.md", "quote": "Try the handoff template on two records: one with evidence and one without it."}]
+    },
+    {
+      "id": "P2",
+      "kind": "question",
+      "basis": "source",
+      "text": "Locate the earlier template before deciding whether it duplicates this one.",
+      "evidence": [{"source": "Inbox/Handoff.md", "quote": "A previous version of the template has been mentioned, but nobody has located it yet."}]
+    }
+  ]
+}
