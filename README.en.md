@@ -12,6 +12,23 @@ Turn selected Markdown notes into a follow-up list with links to the original ev
 | Personal closeout | Project notes and acceptance records | Confirmed outcomes, unfinished actions and lessons to reuse |
 | Team handoff | Shared project cards and approved summaries | Recorded decisions, unconfirmed commitments and handoff conditions |
 
+## Architecture
+
+```mermaid
+flowchart TD
+    Notes["Select Markdown files from a vault"] --> Packet["review.py packet · source paths, text and SHA-256"]
+    Packet --> Model["Your AI environment or local Ollama"]
+    Model --> Proposals["Proposal JSON with IDs and verbatim quotes"]
+    Packet --> Preview["preview · check source versions and quotes"]
+    Proposals --> Preview
+    Preview --> Approval["Review the evidence and select IDs"]
+    Approval --> Apply["apply · check preview token and revalidate"]
+    Apply --> Queue["Sourced Markdown checklist in Reviews"]
+    Queue --> Obsidian["Review in Obsidian Bases and act on selected items"]
+```
+
+[tools/review.py](tools/review.py) uses the Python standard library. Packet creation, preview and writeback run locally, and the preview token binds the packet to its proposal document. With `suggest-local`, [tools/ollama_local.py](tools/ollama_local.py) calls an available model in a local Ollama service. You can also generate the same proposal format in your chosen AI environment. The tool writes approved items under `Reviews/`. People check the original notes and update project state in Obsidian. [End-to-end example](#run-an-english-example-in-five-minutes) · [Local model details, Chinese](docs/offline.md)
+
 ## Run an English example in five minutes
 
 From the repository root, use Python 3.9+ on macOS or Linux. This walkthrough uses a fictional note and a prepared model response. It runs locally with the Python standard library. The temporary copy lets you repeat it without altering the example.

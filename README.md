@@ -20,17 +20,22 @@
 
 AI 提议的归类可以编辑，无法核实的项留待确认。我的周复盘会回看待落实清单，人工改项目状态、补链接或整理笔记，再把该批审阅标记为「已处理」。
 
+## 系统架构
+
 ```mermaid
 flowchart TD
-    A["收件｜查找｜周复盘｜结案｜交接"] --> B["选择可处理的本地 Markdown"]
-    B --> C["在选定的 AI 环境生成结构化建议"]
-    C --> D["本地预览，核对引用原文"]
-    D --> E["人工按编号采纳"]
-    E --> F["写入带来源链接的待落实清单"]
-    F --> G["在 Obsidian 更新项目、知识或主题索引"]
-    G --> H["回顾待落实队列和效率指标"]
-    H --> A
+    Notes["从 Vault 选择 Markdown 文件"] --> Packet["review.py packet · 来源路径、正文、SHA-256"]
+    Packet --> Model["选用的 AI 环境或本机 Ollama"]
+    Model --> Proposals["带编号和原文引文的建议 JSON"]
+    Packet --> Preview["preview · 校验来源版本和引文"]
+    Proposals --> Preview
+    Preview --> Approval["人工核对并选定编号"]
+    Approval --> Apply["apply · 检查预览标识并重新校验"]
+    Apply --> Queue["Reviews 中带来源链接的 Markdown 清单"]
+    Queue --> Obsidian["在 Obsidian Bases 回看并人工落实"]
 ```
+
+[tools/review.py](tools/review.py) 只用 Python 标准库。打包、预览和落盘可在本机运行，预览标识绑定此次资料包与建议。采用 `suggest-local` 时，[tools/ollama_local.py](tools/ollama_local.py) 调用本机已准备好的 Ollama 模型。也可以在自选 AI 环境生成同样格式的建议。工具把获批项写到 `Reviews/`，由人通过 Obsidian 核对原文并更新项目状态。 [端到端命令](docs/ai-review.md#五分钟复现) · [本机模型](docs/offline.md)
 
 ## 一个工作例子
 
