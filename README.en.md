@@ -1,6 +1,6 @@
 # Review-first AI workflows for Obsidian
 
-**English** · [简体中文](README.md)
+**English** · [简体中文](README.md) · [Engineering evolution](docs/EVOLUTION.md)
 
 Turn selected Markdown notes into a follow-up list with links to the original evidence. The review tool checks quoted passages and source versions, shows the proposed actions, and writes only the proposals you approve. A quote establishes what a note says. You still decide whether the proposed inference follows from it.
 
